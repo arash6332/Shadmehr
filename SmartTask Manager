@@ -1,0 +1,48 @@
+# SmartTask Manager
+# A simple CLI task manager
+
+tasks = []
+
+def show_menu():
+    print("\nSmartTask Manager")
+    print("1. Add Task")
+    print("2. List Tasks")
+    print("3. Remove Task")
+    print("4. Exit")
+
+def add_task():
+    task = input("Enter a task: ")
+    tasks.append(task)
+    print("Task added!")
+
+def list_tasks():
+    if not tasks:
+        print("No tasks yet.")
+        return
+    for i, task in enumerate(tasks, 1):
+        print(f"{i}. {task}")
+
+def remove_task():
+    list_tasks()
+    try:
+        index = int(input("Enter task number to remove: ")) - 1
+        tasks.pop(index)
+        print("Task removed!")
+    except:
+        print("Invalid number.")
+
+while True:
+    show_menu()
+    choice = input("Choose: ")
+
+    if choice == "1":
+        add_task()
+    elif choice == "2":
+        list_tasks()
+    elif choice == "3":
+        remove_task()
+    elif choice == "4":
+        print("Goodbye!")
+        break
+    else:
+        print("Invalid choice.")
